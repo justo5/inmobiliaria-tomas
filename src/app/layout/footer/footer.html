@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__brand">{{ site.name }} <span>{{ site.descriptor }}</span></p>
+      <p class="footer__text">{{ site.intro }}</p>
+      <div class="footer__social">
+        <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" /></a>
+        <a [href]="site.social.instagram" target="_blank" rel="noopener" aria-label="Instagram"><app-icon name="instagram" /></a>
+        <a [href]="site.social.youtube" target="_blank" rel="noopener" aria-label="YouTube"><app-icon name="youtube" /></a>
+      </div>
+    </div>
+
+    <div>
+      <h4>Menú</h4>
+      <ul class="footer__links">
+        <li><a routerLink="/ventas">Ventas</a></li>
+        <li><a routerLink="/alquileres">Alquileres</a></li>
+        <li><a routerLink="/mapa">Mapa</a></li>
+        <li><a routerLink="/tasacion">Tasación</a></li>
+        <li><a routerLink="/nosotros">Nosotros</a></li>
+        <li><a routerLink="/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contacto</h4>
+      <ul class="footer__contact">
+        <li><app-icon name="pin" /> {{ site.address }}</li>
+        @for (phone of site.phones; track phone) {
+          <li><app-icon name="phone" /> <a [href]="'tel:' + phone.replace(' ', '')">{{ phone }}</a></li>
+        }
+        <li><app-icon name="mail" /> <a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Escribinos por WhatsApp</h4>
+      <div class="footer__wa">
+        <a class="btn btn--wa btn--sm" [href]="salesLink" target="_blank" rel="noopener"><app-icon name="whatsapp" /> Ventas</a>
+        <a class="btn btn--wa btn--sm" [href]="rentalsLink" target="_blank" rel="noopener"><app-icon name="whatsapp" /> Alquileres</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">© {{ year }} {{ site.fullName }}. Todos los derechos reservados.</div>
+  </div>
+</footer>

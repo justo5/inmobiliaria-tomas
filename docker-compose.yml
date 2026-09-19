@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: paginatomas:latest
+    container_name: paginatomas
+    restart: unless-stopped
+    networks:
+      - mi-red-nginx
+
+networks:
+  mi-red-nginx:
+    external: true

@@ -1,0 +1,54 @@
+<form class="search" (ngSubmit)="submit()">
+  @if (operationOptions().length) {
+    <label class="field">
+      <span>Operación</span>
+      <select name="operacion" [(ngModel)]="operacion">
+        @for (o of operationOptions(); track o.value) {
+          <option [value]="o.value">{{ o.label }}</option>
+        }
+      </select>
+    </label>
+  }
+
+  <label class="field">
+    <span>Tipo de propiedad</span>
+    <select name="tipo" [(ngModel)]="tipo">
+      <option value="">Todos</option>
+      @for (t of typeOptions; track t.value) {
+        <option [value]="t.value">{{ t.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Dormitorios</span>
+    <select name="dormitorios" [(ngModel)]="dormitorios">
+      <option value="">Indistinto</option>
+      @for (b of bedroomOptions; track b.value) {
+        <option [value]="b.value">{{ b.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Precio (USD)</span>
+    <select name="precio" [(ngModel)]="precio">
+      <option value="">Cualquiera</option>
+      @for (r of priceOptions; track r.value) {
+        <option [value]="r.value">{{ r.label }}</option>
+      }
+    </select>
+  </label>
+
+  <label class="field">
+    <span>Ciudad</span>
+    <select name="ciudad" [(ngModel)]="ciudad">
+      <option value="">Todas</option>
+      @for (c of cities(); track c) {
+        <option [value]="c">{{ c }}</option>
+      }
+    </select>
+  </label>
+
+  <button class="btn btn--primary search__submit" type="submit"><app-icon name="search" /> Buscar</button>
+</form>

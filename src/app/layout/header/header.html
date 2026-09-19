@@ -1,0 +1,43 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__phones">
+      @for (phone of site.phones; track phone) {
+        <a [href]="'tel:' + phone.replace(' ', '')"><app-icon name="phone" /> {{ phone }}</a>
+      }
+    </div>
+    <div class="topbar__social">
+      <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" /></a>
+      <a [href]="site.social.instagram" target="_blank" rel="noopener" aria-label="Instagram"><app-icon name="instagram" /></a>
+      <a [href]="site.social.youtube" target="_blank" rel="noopener" aria-label="YouTube"><app-icon name="youtube" /></a>
+    </div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="container nav__inner">
+    <a routerLink="/" class="logo" (click)="open.set(false)">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="currentColor" />
+        <path d="M6 16 16 7l10 9v9H6z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+        <path d="M13 25v-6h6v6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <span class="logo__text">{{ site.name }}<small>{{ site.descriptor }}</small></span>
+    </a>
+
+    <button class="nav__toggle" type="button" (click)="open.set(!open())" [attr.aria-expanded]="open()" aria-label="Abrir menú">
+      <app-icon [name]="open() ? 'close' : 'menu'" />
+    </button>
+
+    <nav class="nav__links" [class.nav__links--open]="open()">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          (click)="open.set(false)"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+  </div>
+</header>

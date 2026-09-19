@@ -1,0 +1,431 @@
+// Botones
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &--primary {
+    background: var(--blue);
+    color: #fff;
+
+    &:hover {
+      background: var(--blue-dark);
+    }
+  }
+
+  &--outline {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: transparent;
+
+    &:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--navy);
+
+    &:hover {
+      background: var(--sky);
+    }
+  }
+
+  &--wa {
+    background: var(--wa);
+    color: #fff;
+
+    &:hover {
+      background: var(--wa-dark);
+    }
+  }
+
+  &--sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+  }
+}
+
+// Secciones
+.section {
+  padding: 72px 0;
+
+  &--tight {
+    padding: 40px 0 72px;
+  }
+
+  &--soft {
+    background: var(--bg-soft);
+  }
+
+  &--navy {
+    background: linear-gradient(135deg, var(--navy), var(--navy-2));
+    color: #dbe6f5;
+
+    h2 {
+      color: #fff;
+    }
+  }
+
+  &__head {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+
+    p:last-child {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  &--light {
+    color: #8fb8f2;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+
+  &--cards {
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+  &--pillars {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  }
+  &--values {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  &--categories {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+// Formulario de búsqueda
+.search {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  align-items: end;
+  padding: 22px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  &__submit {
+    min-height: 46px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  > span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  select,
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: var(--blue);
+      outline: none;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  small {
+    color: var(--danger);
+    font-size: 0.78rem;
+  }
+
+  &--error {
+    input,
+    select,
+    textarea {
+      border-color: var(--danger);
+    }
+  }
+}
+
+// Tarjeta de propiedad
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+  }
+
+  &__media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 190px;
+    color: rgba(255, 255, 255, 0.75);
+    background: linear-gradient(135deg, #3b6ea8, #0b2545);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+    }
+
+    &.ph--casa { background: linear-gradient(135deg, #4f86c6, #13315c); }
+    &.ph--departamento { background: linear-gradient(135deg, #6a7fd1, #23305f); }
+    &.ph--lote { background: linear-gradient(135deg, #7aa87a, #2f5d3a); }
+    &.ph--campo { background: linear-gradient(135deg, #c2a95a, #6a5a1f); }
+    &.ph--local { background: linear-gradient(135deg, #c77b6a, #6b2f2a); }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  &__code {
+    margin: 0 0 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__title {
+    margin-bottom: 6px;
+  }
+
+  &__address {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon {
+      color: var(--blue);
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  &__price {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--navy);
+  }
+
+  &__exchange {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--blue);
+  }
+
+  // Enlace del título: su ::after cubre toda la tarjeta, así el click en cualquier parte abre el detalle.
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+  }
+
+  // Los botones quedan por encima del enlace para seguir siendo clickeables.
+  &__footer .btn {
+    position: relative;
+    z-index: 2;
+  }
+
+  &--sold &__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 37, 69, 0.45);
+  }
+
+  &--sold &__price {
+    color: var(--muted);
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 12px;
+  z-index: 1;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+
+  &--type {
+    left: 12px;
+    background: rgba(11, 37, 69, 0.8);
+  }
+
+  &--op {
+    right: 12px;
+    background: var(--blue);
+  }
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  padding: 0.35rem 1.6rem;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+// Táctil: área mínima de 44px en los botones chicos (ej. "Consultar" de las tarjetas).
+@media (pointer: coarse) {
+  .btn--sm {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    &__head {
+      margin-bottom: 28px;
+    }
+
+    &__cta {
+      margin-top: 28px;
+
+      .btn {
+        flex: 1 1 100%;
+      }
+    }
+  }
+
+  .grid {
+    gap: 18px;
+  }
+
+  .search {
+    padding: 16px;
+  }
+}
+
+// Buscador en dos columnas: 5 selects apilados ocupaban más que la pantalla.
+// Por debajo de 360px las columnas quedarían muy angostas, así que ahí vuelve a una sola.
+@media (min-width: 361px) and (max-width: 600px) {
+  .search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    // "Ciudad" es el penúltimo hijo (antes del botón): si cae sola en una fila, ocupa las dos columnas.
+    .field:nth-last-child(2):nth-child(odd),
+    &__submit {
+      grid-column: 1 / -1;
+    }
+
+    .field select {
+      padding-inline: 0.65rem;
+    }
+  }
+}

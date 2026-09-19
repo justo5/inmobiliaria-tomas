@@ -1,0 +1,20 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Mapa</h1>
+    <p>Visitanos en nuestra oficina.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container map">
+    <iframe class="map__frame" [src]="embedUrl" title="Ubicación de la oficina" loading="lazy"></iframe>
+    <aside class="map__info">
+      <h2>{{ site.fullName }}</h2>
+      <p><app-icon name="pin" /> {{ site.address }}</p>
+      @for (phone of site.phones; track phone) {
+        <p><app-icon name="phone" /> {{ phone }}</p>
+      }
+      <a class="btn btn--primary" [href]="directionsUrl" target="_blank" rel="noopener">Cómo llegar <app-icon name="arrow" /></a>
+    </aside>
+  </div>
+</section>

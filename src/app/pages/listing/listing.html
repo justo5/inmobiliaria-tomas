@@ -1,0 +1,33 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>{{ title() }}</h1>
+    <p>Filtrá por tipo, dormitorios, precio y ciudad para encontrar lo que buscás.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="listing__search">
+      <app-search-box [scope]="scope()" [initial]="filters()" />
+    </div>
+
+    <p class="listing__count">
+      {{ results().length }} {{ results().length === 1 ? 'propiedad encontrada' : 'propiedades encontradas' }}
+    </p>
+
+    @if (results().length) {
+      <div class="grid grid--cards">
+        @for (property of results(); track property.id) {
+          <app-property-card [property]="property" />
+        }
+      </div>
+    } @else {
+      <div class="empty">
+        <app-icon name="search" />
+        <h2>No encontramos propiedades con esos filtros</h2>
+        <p>Probá con otros criterios o contanos qué estás buscando y te avisamos cuando tengamos algo.</p>
+        <a routerLink="/contacto" class="btn btn--primary">Contactarnos</a>
+      </div>
+    }
+  </div>
+</section>

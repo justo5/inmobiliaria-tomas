@@ -1,0 +1,58 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Contacto</h1>
+    <p>Estamos para ayudarte. Escribinos o visitanos en la oficina.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container two-col">
+    <div class="prose">
+      <h2>Datos de contacto</h2>
+      <ul class="contact-list">
+        <li><app-icon name="pin" /><span>{{ site.address }}</span></li>
+        @for (phone of site.phones; track phone) {
+          <li><app-icon name="phone" /><a [href]="'tel:' + phone.replace(' ', '')">{{ phone }}</a></li>
+        }
+        <li><app-icon name="mail" /><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+      </ul>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Envianos tu consulta</h2>
+
+      <label class="field field--form" [class.field--error]="invalid('name')">
+        <span>Nombre y apellido</span>
+        <input type="text" formControlName="name" autocomplete="name" />
+        @if (invalid('name')) { <small>Ingresá tu nombre.</small> }
+      </label>
+
+      <div class="form__row">
+        <label class="field field--form" [class.field--error]="invalid('phone')">
+          <span>Teléfono / WhatsApp</span>
+          <input type="tel" formControlName="phone" autocomplete="tel" />
+          @if (invalid('phone')) { <small>Ingresá un teléfono válido.</small> }
+        </label>
+        <label class="field field--form">
+          <span>Consulta sobre</span>
+          <select formControlName="topic">
+            <option value="ventas">Ventas</option>
+            <option value="alquileres">Alquileres</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field field--form" [class.field--error]="invalid('message')">
+        <span>Mensaje</span>
+        <textarea rows="5" formControlName="message"></textarea>
+        @if (invalid('message')) { <small>Escribí tu mensaje.</small> }
+      </label>
+
+      <button class="btn btn--primary" type="submit"><app-icon name="whatsapp" /> Enviar por WhatsApp</button>
+
+      @if (sent()) {
+        <p class="form__ok"><app-icon name="check" /> Se abrió WhatsApp con tu mensaje. ¡Gracias por escribirnos!</p>
+      }
+    </form>
+  </div>
+</section>

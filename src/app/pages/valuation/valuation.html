@@ -1,0 +1,72 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Tasación</h1>
+    <p>Conocé el verdadero valor de tu propiedad con una tasación profesional.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container two-col">
+    <div class="prose">
+      <h2>¿Cómo funciona?</h2>
+      <ol class="steps">
+        <li><strong>Nos contás sobre tu propiedad.</strong> Completás el formulario con los datos básicos.</li>
+        <li><strong>Visitamos el inmueble.</strong> Un corredor matriculado lo evalúa en el lugar.</li>
+        <li><strong>Recibís el informe.</strong> Con el valor de mercado y una estrategia de venta o alquiler.</li>
+      </ol>
+      <ul class="checks">
+        <li><app-icon name="check" /> Sin costo ni compromiso</li>
+        <li><app-icon name="check" /> Realizada por profesionales matriculados</li>
+        <li><app-icon name="check" /> Basada en operaciones reales de la zona</li>
+      </ul>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Pedí tu tasación</h2>
+
+      <label class="field field--form" [class.field--error]="invalid('name')">
+        <span>Nombre y apellido</span>
+        <input type="text" formControlName="name" autocomplete="name" />
+        @if (invalid('name')) { <small>Ingresá tu nombre.</small> }
+      </label>
+
+      <label class="field field--form" [class.field--error]="invalid('phone')">
+        <span>Teléfono / WhatsApp</span>
+        <input type="tel" formControlName="phone" autocomplete="tel" />
+        @if (invalid('phone')) { <small>Ingresá un teléfono válido.</small> }
+      </label>
+
+      <div class="form__row">
+        <label class="field field--form">
+          <span>Tipo de propiedad</span>
+          <select formControlName="type">
+            @for (t of typeOptions; track t.value) {
+              <option [value]="t.value">{{ t.label }}</option>
+            }
+          </select>
+        </label>
+        <label class="field field--form">
+          <span>Superficie (m²)</span>
+          <input type="number" min="0" formControlName="area" />
+        </label>
+      </div>
+
+      <label class="field field--form" [class.field--error]="invalid('address')">
+        <span>Dirección de la propiedad</span>
+        <input type="text" formControlName="address" autocomplete="street-address" />
+        @if (invalid('address')) { <small>Ingresá la dirección.</small> }
+      </label>
+
+      <label class="field field--form">
+        <span>Comentarios</span>
+        <textarea rows="4" formControlName="notes"></textarea>
+      </label>
+
+      <button class="btn btn--primary" type="submit"><app-icon name="whatsapp" /> Enviar por WhatsApp</button>
+
+      @if (sent()) {
+        <p class="form__ok"><app-icon name="check" /> Se abrió WhatsApp con tu consulta. ¡Gracias, te respondemos a la brevedad!</p>
+      }
+    </form>
+  </div>
+</section>

@@ -1,0 +1,126 @@
+@let p = property();
+@if (p) {
+  <section class="page-banner">
+    <div class="container">
+      <nav class="crumbs" aria-label="Migas de pan">
+        <a [routerLink]="backPath()">{{ p.operation === 'venta' ? 'Ventas' : 'Alquileres' }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ p.code }}</span>
+      </nav>
+      <h1>{{ p.title }}</h1>
+      <p><app-icon name="pin" /> {{ p.address }}, {{ p.city }}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container detail">
+      <div class="detail__main">
+        <div class="detail__media" [class]="'detail__media ph--' + p.type">
+          @if (gallery().length) {
+            <img [src]="gallery()[current()]" [alt]="p.title + ' - foto ' + (current() + 1)" />
+          } @else {
+            <app-icon [name]="icon()" />
+          }
+          <span class="badge badge--type">{{ typeLabel() }}</span>
+          @if (p.sold) {
+            <span class="ribbon">VENDIDA</span>
+          } @else {
+            <span class="badge badge--op">{{ operationLabel() }}</span>
+          }
+          @if (gallery().length > 1) {
+            <button type="button" class="detail__nav detail__nav--prev" aria-label="Foto anterior" (click)="go(-1)">
+              <app-icon name="arrow" />
+            </button>
+            <button type="button" class="detail__nav detail__nav--next" aria-label="Foto siguiente" (click)="go(1)">
+              <app-icon name="arrow" />
+            </button>
+            <span class="detail__counter">{{ current() + 1 }} / {{ gallery().length }}</span>
+          }
+        </div>
+
+        @if (gallery().length > 1) {
+          <ul class="detail__thumbs">
+            @for (photo of gallery(); track photo; let i = $index) {
+              <li>
+                <button type="button" [class.is-active]="i === current()" [attr.aria-label]="'Ver foto ' + (i + 1)" [attr.aria-current]="i === current()" (click)="current.set(i)">
+                  <img [src]="photo" alt="" loading="lazy" />
+                </button>
+              </li>
+            }
+          </ul>
+        }
+
+        <h2>Características</h2>
+        <ul class="detail__facts">
+          @for (fact of facts(); track fact.label) {
+            <li>
+              <app-icon [name]="fact.icon" />
+              <strong>{{ fact.value }}</strong>
+              <span>{{ fact.label }}</span>
+            </li>
+          }
+        </ul>
+
+        <dl class="detail__data">
+          <div><dt>Código</dt><dd>{{ p.code }}</dd></div>
+          <div><dt>Tipo</dt><dd>{{ typeLabel() }}</dd></div>
+          <div><dt>Operación</dt><dd>{{ operationLabel() }}</dd></div>
+          <div><dt>Ciudad</dt><dd>{{ p.city }}</dd></div>
+          <div><dt>Dirección</dt><dd>{{ p.address }}</dd></div>
+          @if (p.acceptsExchange) {
+            <div><dt>Permuta</dt><dd>Acepta permuta</dd></div>
+          }
+          @if (p.sold && p.soldAt) {
+            <div><dt>Vendida</dt><dd>{{ p.soldAt }}</dd></div>
+          }
+        </dl>
+      </div>
+
+      <aside class="detail__side">
+        <p class="detail__label">{{ p.sold ? 'Precio de venta' : 'Precio' }}</p>
+        <strong class="detail__price">{{ price() }}</strong>
+        @if (p.acceptsExchange) {
+          <span class="card__exchange"><app-icon name="swap" /> Acepta permuta</span>
+        }
+
+        @if (p.sold) {
+          <p class="detail__note">Esta propiedad ya fue vendida. Contanos qué buscás y te avisamos cuando tengamos algo similar.</p>
+          <a routerLink="/contacto" class="btn btn--primary">Contactarnos</a>
+        } @else {
+          <a class="btn btn--wa" [href]="whatsapp()" target="_blank" rel="noopener">
+            <app-icon name="whatsapp" /> Consultar por WhatsApp
+          </a>
+          <a routerLink="/contacto" class="btn btn--outline">Enviar consulta</a>
+        }
+        <p class="detail__note">{{ site.fullName }} · {{ site.broker.license }}</p>
+      </aside>
+    </div>
+  </section>
+
+  @if (related().length) {
+    <section class="section section--soft">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Seguí explorando</p>
+          <h2>Propiedades similares</h2>
+        </header>
+        <div class="grid grid--cards">
+          @for (property of related(); track property.id) {
+            <app-property-card [property]="property" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else {
+  <section class="section">
+    <div class="container">
+      <div class="empty">
+        <app-icon name="search" />
+        <h2>No encontramos esa propiedad</h2>
+        <p>Es posible que ya no esté publicada. Mirá el resto de nuestras propiedades.</p>
+        <a routerLink="/ventas" class="btn btn--primary">Ver propiedades</a>
+      </div>
+    </div>
+  </section>
+}
