@@ -1,7 +1,12 @@
 <footer class="footer">
   <div class="container footer__grid">
     <div>
-      <p class="footer__brand">{{ site.name }} <span>{{ site.descriptor }}</span></p>
+      @if (site.logoLight) {
+        <img class="footer__logo" [src]="site.logoLight" [alt]="site.fullName" loading="lazy" />
+      }
+      @if (!site.logoLight || !site.logoShowsName) {
+        <p class="footer__brand">{{ site.name }} <span>{{ site.descriptor }}</span></p>
+      }
       <p class="footer__text">{{ site.intro }}</p>
       <div class="footer__social">
         <a [href]="site.social.facebook" target="_blank" rel="noopener" aria-label="Facebook"><app-icon name="facebook" /></a>
@@ -16,6 +21,7 @@
         <li><a routerLink="/ventas">Ventas</a></li>
         <li><a routerLink="/alquileres">Alquileres</a></li>
         <li><a routerLink="/mapa">Mapa</a></li>
+        <li><a routerLink="/" fragment="busqueda">Dejanos tu búsqueda</a></li>
         <li><a routerLink="/tasacion">Tasación</a></li>
         <li><a routerLink="/nosotros">Nosotros</a></li>
         <li><a routerLink="/contacto">Contacto</a></li>
@@ -43,6 +49,15 @@
   </div>
 
   <div class="footer__bottom">
-    <div class="container">© {{ year }} {{ site.fullName }}. Todos los derechos reservados.</div>
+    <div class="container">
+      © {{ year }} {{ site.fullName }}. Todos los derechos reservados.
+      <!-- Crédito obligatorio por la licencia CC BY-SA de las fotos de public/img/costa/. Si se reemplazan por fotos propias, se puede quitar. -->
+      <small class="footer__credits">
+        Fotos de Miramar:
+        <a href="https://commons.wikimedia.org/wiki/File:PlayaenMiramar_feb2021.jpg" target="_blank" rel="noopener">Ezarate</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Muelle_de_pescadores_desde_la_playa_de_Miramar.jpg" target="_blank" rel="noopener">Dario Alpern</a>
+        (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons)
+      </small>
+    </div>
   </div>
 </footer>

@@ -1,14 +1,19 @@
 :root {
-  --navy: #0b2545;
-  --navy-2: #13315c;
-  --blue: #1d6fd6;
-  --blue-dark: #155bb0;
-  --sky: #eaf2fc;
-  --ink: #1b2430;
-  --muted: #6b7686;
-  --line: #e3e8ef;
+  // Paleta tomada del logo de Andrada Propiedades.
+  --navy: #001a45; // azul marino (letras y techo)
+  --navy-2: #0a2d66;
+  --cyan: #009ce3; // celeste de la ola (decorativo; sobre blanco usar --blue)
+  --blue: #0077b6; // celeste oscurecido para textos y enlaces (contraste AA sobre blanco)
+  --blue-dark: #005e91;
+  --gold: #f5a81c; // dorado del sol
+  --gold-dark: #e39400;
+  --gold-soft: #fff4dc;
+  --sky: #e5f5fd;
+  --ink: #14213d;
+  --muted: #5f6b7d;
+  --line: #e4e8ef;
   --bg: #fff;
-  --bg-soft: #f5f8fc;
+  --bg-soft: #faf7f0; // arena clara
   --wa: #25d366;
   --wa-dark: #1da851;
   --danger: #c0392b;
@@ -96,7 +101,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid rgba(29, 111, 214, 0.45);
+  outline: 3px solid rgba(0, 156, 227, 0.5);
   outline-offset: 2px;
 }
 

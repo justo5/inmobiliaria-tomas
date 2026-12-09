@@ -6,10 +6,14 @@ import { SITE } from '../../core/site.config';
 import { Icon, IconName } from '../../shared/icon/icon';
 import { PropertyCard } from '../../shared/property-card/property-card';
 import { SearchBox } from '../../shared/search-box/search-box';
+import { SearchRequest } from '../../shared/search-request/search-request';
+import { Parallax } from '../../shared/motion/parallax';
+import { Reveal } from '../../shared/motion/reveal';
+import { fillStory, STORY } from '../../data/story';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Icon, PropertyCard, SearchBox],
+  imports: [RouterLink, Icon, PropertyCard, SearchBox, SearchRequest, Parallax, Reveal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
 })
@@ -17,8 +21,11 @@ export class Home {
   private readonly properties = inject(PropertyService);
 
   protected readonly site = SITE;
+  protected readonly story = STORY;
+  protected readonly storyTeaser = fillStory(STORY.teaser, SITE);
   protected readonly featured = this.properties.featured;
   protected readonly sold = this.properties.sold;
+  protected readonly available = this.properties.available;
 
   protected readonly pillars: { icon: IconName; title: string; text: string }[] = [
     { icon: 'chart', title: 'Tasaciones', text: 'Valuaciones realizadas en el lugar por profesionales matriculados, con criterios de mercado actuales.' },

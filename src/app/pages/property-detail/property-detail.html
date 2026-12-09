@@ -17,7 +17,7 @@
       <div class="detail__main">
         <div class="detail__media" [class]="'detail__media ph--' + p.type">
           @if (gallery().length) {
-            <img [src]="gallery()[current()]" [alt]="p.title + ' - foto ' + (current() + 1)" />
+            <app-gallery [photos]="gallery()" [alt]="p.title" [eager]="true" (indexChange)="current.set($event)" />
           } @else {
             <app-icon [name]="icon()" />
           }
@@ -27,22 +27,13 @@
           } @else {
             <span class="badge badge--op">{{ operationLabel() }}</span>
           }
-          @if (gallery().length > 1) {
-            <button type="button" class="detail__nav detail__nav--prev" aria-label="Foto anterior" (click)="go(-1)">
-              <app-icon name="arrow" />
-            </button>
-            <button type="button" class="detail__nav detail__nav--next" aria-label="Foto siguiente" (click)="go(1)">
-              <app-icon name="arrow" />
-            </button>
-            <span class="detail__counter">{{ current() + 1 }} / {{ gallery().length }}</span>
-          }
         </div>
 
         @if (gallery().length > 1) {
           <ul class="detail__thumbs">
             @for (photo of gallery(); track photo; let i = $index) {
               <li>
-                <button type="button" [class.is-active]="i === current()" [attr.aria-label]="'Ver foto ' + (i + 1)" [attr.aria-current]="i === current()" (click)="current.set(i)">
+                <button type="button" [class.is-active]="i === current()" [attr.aria-label]="'Ver foto ' + (i + 1)" [attr.aria-current]="i === current()" (click)="showPhoto(i)">
                   <img [src]="photo" alt="" loading="lazy" />
                 </button>
               </li>

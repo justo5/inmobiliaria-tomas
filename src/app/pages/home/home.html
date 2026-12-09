@@ -1,26 +1,31 @@
 <section class="hero">
-  <div class="container hero__content">
-    <p class="eyebrow eyebrow--light">{{ site.fullName }}</p>
-    <h1>Encontrá el lugar donde vas a vivir tu próxima etapa</h1>
-    <p class="hero__lead">{{ site.tagline }}. Casas, departamentos, lotes, campos y locales, con atención personalizada.</p>
+  <!-- Foto de fondo: public/img/costa/hero-playa.webp (playa de Miramar) -->
+  <div class="parallax-bg hero__bg" aria-hidden="true">
+    <img src="/img/costa/hero-playa.webp" alt="" fetchpriority="high" decoding="async" appParallax [parallaxSpeed]="0.3" />
   </div>
-  <div class="container hero__search">
+  <div class="container hero__content">
+    <p class="eyebrow eyebrow--light hero__in" style="--i: 0">{{ site.fullName }}</p>
+    <h1 class="hero__in" style="--i: 1">Encontrá el lugar donde vas a vivir tu próxima etapa</h1>
+    <p class="hero__lead hero__in" style="--i: 2">{{ site.tagline }}. Casas, departamentos, lotes, campos y locales, con atención personalizada.</p>
+    <a class="hero__link hero__in" style="--i: 3" routerLink="/" fragment="busqueda">¿No encontrás lo que buscás? Dejanos tu búsqueda <app-icon name="arrow" /></a>
+  </div>
+  <div class="container hero__search hero__in" style="--i: 4">
     <app-search-box />
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <header class="section__head">
+    <header class="section__head" appReveal>
       <p class="eyebrow">Oportunidades</p>
       <h2>Propiedades destacadas</h2>
     </header>
     <div class="grid grid--cards">
-      @for (property of featured(); track property.id) {
-        <app-property-card [property]="property" />
+      @for (property of featured(); track property.id; let i = $index) {
+        <app-property-card [property]="property" appReveal [revealDelay]="(i % 3) * 110" />
       }
     </div>
-    <div class="section__cta">
+    <div class="section__cta" appReveal="fade">
       <a routerLink="/ventas" class="btn btn--outline">Ver todas las ventas <app-icon name="arrow" /></a>
       <a routerLink="/alquileres" class="btn btn--outline">Ver alquileres <app-icon name="arrow" /></a>
     </div>
@@ -29,14 +34,14 @@
 
 <section class="section section--soft">
   <div class="container">
-    <header class="section__head">
+    <header class="section__head" appReveal>
       <p class="eyebrow">Por qué elegirnos</p>
       <h2>Entendemos el valor de tu patrimonio</h2>
       <p>Tasaciones profesionales hechas en el lugar por corredores matriculados.</p>
     </header>
     <div class="grid grid--pillars">
-      @for (pillar of pillars; track pillar.title) {
-        <article class="pillar">
+      @for (pillar of pillars; track pillar.title; let i = $index) {
+        <article class="pillar" appReveal [revealDelay]="i * 110">
           <span class="pillar__icon"><app-icon [name]="pillar.icon" /></span>
           <h3>{{ pillar.title }}</h3>
           <p>{{ pillar.text }}</p>
@@ -48,13 +53,13 @@
 
 <section class="section">
   <div class="container">
-    <header class="section__head">
+    <header class="section__head" appReveal>
       <p class="eyebrow">Explorá</p>
       <h2>Buscá por tipo de propiedad</h2>
     </header>
     <div class="grid grid--categories">
-      @for (category of categories; track category.type) {
-        <a class="category" routerLink="/ventas" [queryParams]="{ tipo: category.type }">
+      @for (category of categories; track category.type; let i = $index) {
+        <a class="category" appReveal="zoom" [revealDelay]="i * 80" routerLink="/ventas" [queryParams]="{ tipo: category.type }">
           <app-icon [name]="category.icon" />
           <span>{{ category.label }}</span>
         </a>
@@ -65,17 +70,19 @@
 
 <section class="section section--navy">
   <div class="container about-teaser">
-    <div class="about-teaser__photo" aria-hidden="true"><app-icon name="users" /></div>
-    <div>
+    <div class="about-teaser__photo" aria-hidden="true" appReveal="left"><app-icon name="users" /></div>
+    <div appReveal="right" [revealDelay]="120">
+      <!-- Texto en src/app/data/story.ts -->
       <p class="eyebrow eyebrow--light">Nuestra historia</p>
-      <h2>Cada cliente es único</h2>
-      <p>
-        Desde {{ site.foundedYear }} trabajamos con tenacidad y compromiso para que cada operación sea una buena experiencia.
-        Nos mueve la honestidad, la ética profesional y el deseo de acompañarte en una de las decisiones más importantes.
-      </p>
+      <h2>{{ story.teaserTitle }}</h2>
+      <p>{{ storyTeaser }}</p>
       <ul class="stats">
         <li><strong>{{ yearsActive }}+</strong> años de trayectoria</li>
-        <li><strong>{{ sold().length }}+</strong> propiedades vendidas</li>
+        @if (sold().length) {
+          <li><strong>{{ sold().length }}+</strong> propiedades vendidas</li>
+        } @else {
+          <li><strong>{{ available().length }}</strong> propiedades disponibles</li>
+        }
         <li><strong>100%</strong> asesoramiento personalizado</li>
       </ul>
       <a routerLink="/nosotros" class="btn btn--light">Conocenos <app-icon name="arrow" /></a>
@@ -83,22 +90,27 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <header class="section__head">
-      <p class="eyebrow">Casos de éxito</p>
-      <h2>Propiedades vendidas</h2>
-    </header>
-    <div class="grid grid--cards">
-      @for (property of sold(); track property.id) {
-        <app-property-card [property]="property" />
-      }
+<!-- Se muestra cuando haya propiedades con sold: true en properties.ts -->
+@if (sold().length) {
+  <section class="section">
+    <div class="container">
+      <header class="section__head" appReveal>
+        <p class="eyebrow">Casos de éxito</p>
+        <h2>Propiedades vendidas</h2>
+      </header>
+      <div class="grid grid--cards">
+        @for (property of sold(); track property.id; let i = $index) {
+          <app-property-card [property]="property" appReveal [revealDelay]="(i % 3) * 110" />
+        }
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+}
+
+<app-search-request />
 
 <section class="cta-band">
-  <div class="container cta-band__inner">
+  <div class="container cta-band__inner" appReveal>
     <div>
       <h2>¿Querés vender o alquilar tu propiedad?</h2>
       <p>Pedí una tasación sin cargo y conocé su verdadero valor de mercado.</p>

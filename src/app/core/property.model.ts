@@ -12,13 +12,14 @@ export interface Property {
   city: string;
   type: PropertyType;
   operation: Operation;
-  price: number;
+  /** null = precio todavía no informado: se muestra "Precio a confirmar". */
+  price: number | null;
   currency: Currency;
   bedrooms: number;
   bathrooms: number;
   garages: number;
-  /** Superficie total en m². */
-  area: number;
+  /** Superficie total en m². null = dato todavía no informado (no se muestra). */
+  area: number | null;
   featured?: boolean;
   acceptsExchange?: boolean;
   sold?: boolean;
@@ -68,13 +69,15 @@ export const PRICE_RANGES = [
 ] as const;
 
 export function formatPrice(p: Property): string {
+  if (p.price === null) return 'Precio a confirmar';
   const amount = new Intl.NumberFormat('es-AR').format(p.price);
   const base = p.currency === 'USD' ? `USD ${amount}` : `$ ${amount}`;
   if (p.operation === 'venta') return base;
   return `${base} / ${p.operation === 'temporario' ? 'noche' : 'mes'}`;
 }
 
-export function formatArea(m2: number): string {
+export function formatArea(m2: number | null): string {
+  if (m2 === null) return '';
   return m2 >= 10000 ? `${new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(m2 / 10000)} ha` : `${m2} m²`;
 }
 

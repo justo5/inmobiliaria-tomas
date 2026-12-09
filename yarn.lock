@@ -1117,6 +1117,27 @@
   dependencies:
     "@tybys/wasm-util" "^0.10.3"
 
+"@ng-icons/core@^34":
+  version "34.0.0"
+  resolved "https://registry.yarnpkg.com/@ng-icons/core/-/core-34.0.0.tgz#31837737ca16859b7aca73895d7103c9ac50246f"
+  integrity sha512-SrL8dBApSKzXhihEGmiJ/tAj+wSvt6XmZJOAzUTVcgkuV0YuL1WCHVfAwXgQHVG5Te27JkjyXd2n76pNFMuekw==
+  dependencies:
+    tslib "^2.3.0"
+
+"@ng-icons/lucide@^34":
+  version "34.0.0"
+  resolved "https://registry.yarnpkg.com/@ng-icons/lucide/-/lucide-34.0.0.tgz#207c1b1a145cd4d59ff3da624eb4db20ed1f7fab"
+  integrity sha512-cojXLo23MA4l8qqwLkKs/Ym66/eXSzpJ8ZvaQOTOK1sRSEjZiQBc4emyGJpqZLr12FO9xssLMfdnqa2tag+yWw==
+  dependencies:
+    tslib "^2.3.0"
+
+"@ng-icons/simple-icons@^34":
+  version "34.0.0"
+  resolved "https://registry.yarnpkg.com/@ng-icons/simple-icons/-/simple-icons-34.0.0.tgz#223321890bd535b6690de6ec25e29696bb2baa44"
+  integrity sha512-4tn0rcyhwPayjWym8lLFu/38QUZa0zhB6lFc+nS6S8RqH9fx69CdWGXuDq/7KGCbqrn/6+19hereIKOHE3wLAA==
+  dependencies:
+    tslib "^2.3.0"
+
 "@npmcli/agent@^4.0.0":
   version "4.0.2"
   resolved "https://registry.yarnpkg.com/@npmcli/agent/-/agent-4.0.2.tgz#9e659c2474294cb88bd382fef5d3857dc14fcbf6"

@@ -1,26 +1,162 @@
 import { Property } from '../core/property.model';
 
-const photo = (name: string) => `/img/properties/${name}.jpg`;
+/**
+ * Fotos de una propiedad: public/img/properties/<carpeta>/01.webp, 02.webp… (convertidas desde
+ * la carpeta "fotos propiedades"). `cover` elige qué foto va de portada; el resto sigue en orden.
+ */
+function album(folder: string, count: number, cover = 1): Pick<Property, 'image' | 'images'> {
+  const all = Array.from({ length: count }, (_, i) => `/img/properties/${folder}/${String(i + 1).padStart(2, '0')}.webp`);
+  const [image] = all.splice(cover - 1, 1);
+  return { image, images: all };
+}
 
-/** Datos de ejemplo. Reemplazar por la API / CMS real cuando exista. */
+/**
+ * Propiedades de Andrada Propiedades.
+ *
+ * Todo lo marcado [COMPLETAR] falta confirmarlo con la ficha de cada propiedad:
+ * - price: null muestra "Precio a confirmar".   - area: null oculta la superficie.
+ * - bedrooms / bathrooms / garages: 0 oculta el dato.
+ * - operation: se cargaron como 'temporario' (por las fotos parecen alquileres de temporada).
+ *   Cambiar a 'venta' o 'alquiler' según corresponda: define en qué página aparecen.
+ * - title: títulos provisorios descriptivos, armados a partir de las fotos.
+ *
+ * Para sumar una propiedad: convertir las fotos a public/img/properties/<carpeta>/ y copiar un bloque.
+ */
 export const PROPERTIES: Property[] = [
-  { id: 1, code: 'V-1042', title: 'Casa con jardín y pileta', address: 'Calle 25 de Mayo 480', city: 'La Plata', type: 'casa', operation: 'venta', price: 185000, currency: 'USD', bedrooms: 3, bathrooms: 2, garages: 2, area: 420, featured: true, image: photo('casa-2'), images: [photo('casa-3'), photo('casa-4'), photo('casa-5')] },
-  { id: 2, code: 'V-1043', title: 'Departamento a estrenar con balcón', address: 'Av. Libertador 1520, 4° B', city: 'Buenos Aires', type: 'departamento', operation: 'venta', price: 128000, currency: 'USD', bedrooms: 2, bathrooms: 1, garages: 1, area: 68, featured: true, image: photo('depto-1'), images: [photo('depto-2'), photo('depto-3'), photo('depto-4')] },
-  { id: 3, code: 'V-1044', title: 'Lote en barrio residencial', address: 'Los Aromos y Ombúes', city: 'Tandil', type: 'lote', operation: 'venta', price: 36500, currency: 'USD', bedrooms: 0, bathrooms: 0, garages: 0, area: 600, featured: true, acceptsExchange: true, image: photo('lote-1'), images: [photo('lote-2')] },
-  { id: 4, code: 'V-1045', title: 'Campo agrícola de 25 hectáreas', address: 'Ruta 5 km 231', city: 'Bahía Blanca', type: 'campo', operation: 'venta', price: 375000, currency: 'USD', bedrooms: 0, bathrooms: 0, garages: 0, area: 250000, featured: true, image: photo('campo-1'), images: [photo('campo-2')] },
-  { id: 5, code: 'V-1046', title: 'Local comercial sobre avenida', address: 'Av. Pironio 900', city: 'Mar del Plata', type: 'local', operation: 'venta', price: 92000, currency: 'USD', bedrooms: 0, bathrooms: 1, garages: 0, area: 110, featured: true, image: photo('local-1'), images: [photo('local-2'), photo('local-3'), photo('local-4')] },
-  { id: 6, code: 'V-1047', title: 'Chalet de 4 dormitorios en zona norte', address: 'Belgrano 2210', city: 'Mar del Plata', type: 'casa', operation: 'venta', price: 240000, currency: 'USD', bedrooms: 4, bathrooms: 3, garages: 2, area: 380, featured: true, acceptsExchange: true, image: photo('casa-1'), images: [photo('casa-2'), photo('casa-3'), photo('casa-4')] },
-  { id: 7, code: 'V-1048', title: 'Monoambiente luminoso', address: 'Mitre 350, 2° A', city: 'La Plata', type: 'departamento', operation: 'venta', price: 54000, currency: 'USD', bedrooms: 0, bathrooms: 1, garages: 0, area: 34, image: photo('depto-3'), images: [photo('depto-4'), photo('depto-5'), photo('depto-1')] },
-  { id: 8, code: 'V-1049', title: 'Casa a refaccionar', address: 'Sarmiento 715', city: 'Tandil', type: 'casa', operation: 'venta', price: 82000, currency: 'USD', bedrooms: 2, bathrooms: 1, garages: 1, area: 260, image: photo('casa-3'), images: [photo('casa-4'), photo('casa-5'), photo('casa-6')] },
-  { id: 9, code: 'V-1050', title: 'Fondo de comercio gastronómico', address: 'Av. San Martín 1180', city: 'Bahía Blanca', type: 'local', operation: 'venta', price: 18500000, currency: 'ARS', bedrooms: 0, bathrooms: 2, garages: 0, area: 95, image: photo('local-2'), images: [photo('local-3'), photo('local-4'), photo('local-1')] },
-  { id: 10, code: 'A-2011', title: 'Departamento 2 ambientes', address: 'Rivadavia 640, 1° C', city: 'La Plata', type: 'departamento', operation: 'alquiler', price: 420000, currency: 'ARS', bedrooms: 1, bathrooms: 1, garages: 0, area: 48, featured: true, image: photo('depto-2'), images: [photo('depto-3'), photo('depto-4'), photo('depto-5')] },
-  { id: 11, code: 'A-2012', title: 'Casa de 3 dormitorios con cochera', address: 'Alem 1450', city: 'Buenos Aires', type: 'casa', operation: 'alquiler', price: 950000, currency: 'ARS', bedrooms: 3, bathrooms: 2, garages: 1, area: 210, image: photo('casa-4'), images: [photo('casa-5'), photo('casa-6'), photo('casa-1')] },
-  { id: 12, code: 'A-2013', title: 'Local a la calle', address: 'Belgrano 300', city: 'Tandil', type: 'local', operation: 'alquiler', price: 680000, currency: 'ARS', bedrooms: 0, bathrooms: 1, garages: 0, area: 75, image: photo('local-4'), images: [photo('local-1'), photo('local-2'), photo('local-3')] },
-  { id: 13, code: 'T-3001', title: 'Departamento frente al mar', address: 'Av. Costanera 2100, 6° D', city: 'Mar del Plata', type: 'departamento', operation: 'temporario', price: 95000, currency: 'ARS', bedrooms: 2, bathrooms: 1, garages: 1, area: 62, featured: true, image: photo('depto-4'), images: [photo('depto-5'), photo('depto-1'), photo('depto-2')] },
-  { id: 14, code: 'V-0981', title: 'Casa en barrio cerrado', address: 'Los Jazmines 12', city: 'La Plata', type: 'casa', operation: 'venta', price: 210000, currency: 'USD', bedrooms: 3, bathrooms: 2, garages: 2, area: 350, sold: true, soldAt: 'Agosto 2026', image: photo('casa-5'), images: [photo('casa-6'), photo('casa-1'), photo('casa-2')] },
-  { id: 15, code: 'V-0975', title: 'Lote esquina 12 x 40', address: 'Moreno y Alsina', city: 'Tandil', type: 'lote', operation: 'venta', price: 41000, currency: 'USD', bedrooms: 0, bathrooms: 0, garages: 0, area: 480, sold: true, soldAt: 'Agosto 2026', image: photo('lote-2'), images: [photo('lote-1')] },
-  { id: 16, code: 'V-0968', title: 'Departamento 3 ambientes', address: 'Colón 890, 5° A', city: 'Mar del Plata', type: 'departamento', operation: 'venta', price: 118000, currency: 'USD', bedrooms: 2, bathrooms: 1, garages: 1, area: 72, sold: true, soldAt: 'Julio 2026', image: photo('depto-5'), images: [photo('depto-1'), photo('depto-2'), photo('depto-3')] },
-  { id: 17, code: 'V-0954', title: 'Campo mixto de 60 hectáreas', address: 'Camino rural s/n', city: 'Bahía Blanca', type: 'campo', operation: 'venta', price: 690000, currency: 'USD', bedrooms: 0, bathrooms: 0, garages: 0, area: 600000, sold: true, soldAt: 'Julio 2026', image: photo('campo-2'), images: [photo('campo-1')] },
-  { id: 18, code: 'V-0947', title: 'Local céntrico', address: 'Av. Libertad 205', city: 'Buenos Aires', type: 'local', operation: 'venta', price: 135000, currency: 'USD', bedrooms: 0, bathrooms: 1, garages: 0, area: 130, sold: true, soldAt: 'Junio 2026', image: photo('local-3'), images: [photo('local-4'), photo('local-1'), photo('local-2')] },
-  { id: 19, code: 'V-0932', title: 'Casa quinta', address: 'Ruta 2 km 60', city: 'La Plata', type: 'casa', operation: 'venta', price: 158000, currency: 'USD', bedrooms: 3, bathrooms: 2, garages: 3, area: 1800, sold: true, soldAt: 'Junio 2026', image: photo('casa-6'), images: [photo('casa-1'), photo('casa-2'), photo('casa-3')] },
+  {
+    id: 1,
+    code: 'T-001', // [COMPLETAR] código interno
+    title: 'Dúplex con pileta y parrilla en complejo Reparo del Muelle', // [COMPLETAR]
+    address: 'Complejo Reparo del Muelle', // [COMPLETAR] calle y número
+    city: 'Miramar',
+    type: 'casa',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('reparo-del-muelle', 16, 13),
+  },
+  {
+    id: 2,
+    code: 'T-002', // [COMPLETAR]
+    title: 'Departamento La Juana A con vista al mar', // [COMPLETAR]
+    address: 'Complejo La Juana, unidad A', // [COMPLETAR]
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('la-juana-a', 21, 6),
+  },
+  {
+    id: 3,
+    code: 'T-003', // [COMPLETAR]
+    title: 'Departamento La Juana B con hidromasaje', // [COMPLETAR]
+    address: 'Complejo La Juana, unidad B', // [COMPLETAR]
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('la-juana-b', 5),
+  },
+  {
+    id: 4,
+    code: 'T-004', // [COMPLETAR]
+    title: 'Departamento La Juana C', // [COMPLETAR]
+    address: 'Complejo La Juana, unidad C', // [COMPLETAR]
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('la-juana-c', 1), // [COMPLETAR] solo vino 1 foto
+  },
+  {
+    id: 5,
+    code: 'T-005', // [COMPLETAR]
+    title: 'Departamento con balcón en Diagonal Illia', // [COMPLETAR]
+    address: 'Diag. Arturo Illia 949', // [COMPLETAR] piso y depto.
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('diag-illia-949', 7, 6),
+  },
+  {
+    id: 6,
+    code: 'T-006', // [COMPLETAR]
+    title: 'Departamento en piso alto con vista a la ciudad', // [COMPLETAR]
+    address: 'Calle 23 esq. 18, edificio Nesva', // [COMPLETAR] piso y depto.
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0, // [COMPLETAR]
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('23-esq-18', 6, 2),
+  },
+  {
+    id: 7,
+    code: 'T-007', // [COMPLETAR]
+    title: 'Monoambiente con balcón', // [COMPLETAR]
+    address: 'Calle 19 N° 839', // [COMPLETAR] piso y depto.
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0,
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    ...album('monoambiente-19-839', 7, 3),
+  },
+  {
+    id: 8,
+    code: 'T-008', // [COMPLETAR]
+    title: 'Monoambiente en calle 28', // [COMPLETAR]
+    address: 'Calle 28 N° 968', // [COMPLETAR] piso y depto.
+    city: 'Miramar',
+    type: 'departamento',
+    operation: 'temporario', // [COMPLETAR]
+    price: null, // [COMPLETAR]
+    currency: 'ARS',
+    bedrooms: 0,
+    bathrooms: 0, // [COMPLETAR]
+    garages: 0, // [COMPLETAR]
+    area: null, // [COMPLETAR]
+    featured: true,
+    // [COMPLETAR] la carpeta "calle 28 968 monoambiente" vino vacía: sin fotos se muestra un ícono.
+  },
 ];

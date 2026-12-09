@@ -1,0 +1,71 @@
+<section class="search-request" id="busqueda">
+  <!-- Fondo costero con parallax: public/img/costa/medanos.webp -->
+  <div class="parallax-bg" aria-hidden="true">
+    <img src="/img/costa/medanos.webp" alt="" loading="lazy" decoding="async" appParallax [parallaxSpeed]="0.18" />
+  </div>
+
+  <div class="container search-request__inner">
+    <div class="search-request__intro" appReveal="left">
+      <p class="eyebrow eyebrow--light">Dejanos tu búsqueda</p>
+      <h2>¿No encontrás lo que buscás?</h2>
+      <p>Contanos qué necesitás y te avisamos apenas tengamos una propiedad que encaje con tu búsqueda.</p>
+      <ul class="checks checks--light">
+        <li><app-icon name="check" /> Te respondemos por WhatsApp</li>
+        <li><app-icon name="check" /> Sin compromiso</li>
+      </ul>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal="right" [revealDelay]="120">
+      <h3>Dejanos tu búsqueda</h3>
+
+      <label class="field field--form" [class.field--error]="invalid('name')">
+        <span>Nombre</span>
+        <input type="text" formControlName="name" autocomplete="name" />
+        @if (invalid('name')) { <small>Ingresá tu nombre.</small> }
+      </label>
+
+      <div class="form__row">
+        <label class="field field--form" [class.field--error]="invalid('type')">
+          <span>Tipo de propiedad</span>
+          <select formControlName="type">
+            <option value="" disabled>Elegí una opción</option>
+            @for (t of typeOptions; track t.value) {
+              <option [value]="t.value">{{ t.label }}</option>
+            }
+          </select>
+          @if (invalid('type')) { <small>Elegí el tipo de propiedad.</small> }
+        </label>
+
+        <fieldset class="field field--form choice">
+          <legend>Operación</legend>
+          <div class="choice__options">
+            <label><input type="radio" formControlName="operation" value="compra" /> <span>Compra</span></label>
+            <label><input type="radio" formControlName="operation" value="alquiler" /> <span>Alquiler</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="form__row">
+        <label class="field field--form">
+          <span>Zona</span>
+          <input type="text" formControlName="zone" placeholder="Ej. Miramar centro, cerca del mar" />
+        </label>
+        <label class="field field--form">
+          <span>Presupuesto</span>
+          <input type="text" formControlName="budget" placeholder="Ej. USD 120.000" />
+        </label>
+      </div>
+
+      <label class="field field--form">
+        <span>Comentarios</span>
+        <textarea rows="3" formControlName="comments" placeholder="Ambientes, cochera, patio, lo que sea importante para vos"></textarea>
+      </label>
+
+      <button class="btn btn--wa" type="submit"><app-icon name="whatsapp" /> Enviar por WhatsApp</button>
+
+      @if (sent()) {
+        <p class="form__ok"><app-icon name="check" /> Se abrió WhatsApp con tu búsqueda. ¡Gracias!</p>
+      }
+    </form>
+  </div>
+</section>

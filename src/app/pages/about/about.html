@@ -7,15 +7,14 @@
 
 <section class="section section--tight">
   <div class="container two-col two-col--center">
-    <div class="about-teaser__photo about-teaser__photo--soft" aria-hidden="true"><app-icon name="users" /></div>
-    <div class="prose">
+    <div class="about-teaser__photo about-teaser__photo--soft" aria-hidden="true" appReveal="left"><app-icon name="users" /></div>
+    <!-- "Nuestra historia": el texto se edita en src/app/data/story.ts -->
+    <div class="prose" id="historia" appReveal="right" [revealDelay]="120">
       <p class="eyebrow">Nuestra historia</p>
-      <h2>Una inmobiliaria moderna, con valores de siempre</h2>
-      <p>
-        {{ site.fullName }} nació en {{ site.foundedYear }} con una idea simple: que comprar, vender o alquilar una propiedad sea una
-        experiencia clara, segura y humana. {{ site.intro }}
-      </p>
-      <p>Cada cliente es único, y trabajamos con tenacidad y compromiso para encontrar la mejor solución en cada caso.</p>
+      <h2>{{ story.title }}</h2>
+      @for (paragraph of storyParagraphs; track $index) {
+        <p>{{ paragraph }}</p>
+      }
       <p class="prose__sign"><strong>{{ site.broker.name }}</strong><br />Corredor inmobiliario · {{ site.broker.license }}</p>
     </div>
   </div>
@@ -23,13 +22,13 @@
 
 <section class="section section--soft">
   <div class="container">
-    <header class="section__head">
+    <header class="section__head" appReveal>
       <p class="eyebrow">Lo que nos define</p>
       <h2>Nuestros valores</h2>
     </header>
     <div class="grid grid--values">
-      @for (value of values; track value.title) {
-        <article class="pillar">
+      @for (value of values; track value.title; let i = $index) {
+        <article class="pillar" appReveal [revealDelay]="i * 110">
           <span class="pillar__icon"><app-icon [name]="value.icon" /></span>
           <h3>{{ value.title }}</h3>
           <p>{{ value.text }}</p>
@@ -40,7 +39,7 @@
 </section>
 
 <section class="cta-band">
-  <div class="container cta-band__inner">
+  <div class="container cta-band__inner" appReveal>
     <div>
       <h2>Hablemos de tu próxima operación</h2>
       <p>Escribinos y un asesor se pone en contacto con vos.</p>

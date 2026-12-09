@@ -1,19 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { propertyWaLink } from '../../core/whatsapp';
-import { formatArea, formatPrice, OPERATION_LABELS, Property, TYPE_ICONS, TYPE_LABELS } from '../../core/property.model';
+import { formatArea, formatPrice, galleryOf, OPERATION_LABELS, Property, TYPE_ICONS, TYPE_LABELS } from '../../core/property.model';
+import { Gallery } from '../gallery/gallery';
 import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-property-card',
-  imports: [RouterLink, Icon],
+  imports: [RouterLink, Icon, Gallery],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @let p = property();
     <article class="card" [class.card--sold]="p.sold">
       <div class="card__media" [class]="'card__media ph--' + p.type">
-        @if (p.image) {
-          <img [src]="p.image" [alt]="p.title" loading="lazy" />
+        @if (photos().length) {
+          <app-gallery [photos]="photos()" [alt]="p.title" [linked]="true" (open)="openDetail()" />
         } @else {
           <app-icon [name]="icon()" />
         }
@@ -42,7 +43,9 @@ import { Icon } from '../icon/icon';
           @if (p.garages > 0) {
             <li title="Cocheras"><app-icon name="car" /> {{ p.garages }}</li>
           }
-          <li title="Superficie total"><app-icon name="area" /> {{ area() }}</li>
+          @if (p.area !== null) {
+            <li title="Superficie total"><app-icon name="area" /> {{ area() }}</li>
+          }
         </ul>
 
         <div class="card__footer">
@@ -67,6 +70,12 @@ import { Icon } from '../icon/icon';
 })
 export class PropertyCard {
   readonly property = input.required<Property>();
+  private readonly router = inject(Router);
+
+  protected readonly photos = computed(() => galleryOf(this.property()));
+  protected openDetail(): void {
+    this.router.navigate(['/propiedad', this.property().id]);
+  }
 
   protected readonly icon = computed(() => TYPE_ICONS[this.property().type]);
   protected readonly typeLabel = computed(() => TYPE_LABELS[this.property().type]);

@@ -27,7 +27,7 @@ export class PropertyService {
       if (c.ciudad && p.city !== c.ciudad) return false;
       if (bedrooms !== null && (bedrooms >= 7 ? p.bedrooms < 7 : p.bedrooms !== bedrooms)) return false;
       // Los rangos de precio están expresados en USD: las publicaciones en pesos quedan afuera.
-      if ((min !== null || max !== null) && (p.currency !== 'USD' || !inRange(p.price, min, max))) return false;
+      if ((min !== null || max !== null) && (p.currency !== 'USD' || p.price === null || !inRange(p.price, min, max))) return false;
       return true;
     });
   }
