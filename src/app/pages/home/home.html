@@ -1,7 +1,10 @@
 <section class="hero">
-  <!-- Foto de fondo: public/img/costa/hero-playa.webp (playa de Miramar) -->
+  <!-- Foto de fondo: public/img/costa/hero-portada.webp (escritorio) y hero-portada-mobile.webp (celular, vertical) -->
   <div class="parallax-bg hero__bg" aria-hidden="true">
-    <img src="/img/costa/hero-playa.webp" alt="" fetchpriority="high" decoding="async" appParallax [parallaxSpeed]="0.3" />
+    <picture>
+      <source media="(max-width: 900px) and (orientation: portrait)" srcset="/img/costa/hero-portada-mobile.webp" />
+      <img src="/img/costa/hero-portada.webp" alt="" fetchpriority="high" decoding="async" appParallax [parallaxSpeed]="0.3" />
+    </picture>
   </div>
   <div class="container hero__content">
     <p class="eyebrow eyebrow--light hero__in" style="--i: 0">{{ site.fullName }}</p>
