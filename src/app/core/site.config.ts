@@ -28,7 +28,7 @@ export const SITE = {
     // TODO [COMPLETAR NÚMERO]: número que recibe el formulario "Dejanos tu búsqueda".
     busquedas: '5492291575338',
   },
-  email: 'contacto@ejemplo.com',
+  email: 'andradaprop@hotmail.com',
   foundedYear: 2018,
   // TODO [COMPLETAR]: nombre del corredor y matrícula.
   broker: { name: 'Nombre Apellido', license: 'Mat. 0000' },
