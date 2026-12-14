@@ -2,6 +2,11 @@
 .hero {
   position: relative;
   isolation: isolate;
+  // Ocupa el 80% del alto de la pantalla (svh: descuenta las barras del navegador en celular).
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+  min-height: 80svh;
   padding: 88px 0 0;
   color: #fff;
   background:
@@ -40,6 +45,8 @@
   }
 
   &__content {
+    // Centrado vertical en el espacio libre, sin cambiar el layout interno.
+    margin-block: auto;
     max-width: 820px;
 
     h1 {
@@ -55,6 +62,7 @@
   }
 
   &__search {
+    width: 100%;
     position: relative;
     margin-top: 48px;
     margin-bottom: -60px;
